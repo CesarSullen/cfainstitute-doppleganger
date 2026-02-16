@@ -1,0 +1,117 @@
+.nav {
+	width: 100%;
+	font-size: 0.85rem;
+	position: sticky;
+	top: 0;
+	box-shadow: $shadow-soft;
+	z-index: 999;
+
+	.nav-content {
+		@include flex-between();
+		width: 100%;
+		margin: 0 auto;
+	}
+
+	.nav-top {
+		background-color: $dark-color;
+		border-bottom: $border-soft;
+		color: $light-color;
+		padding: 0.5rem 1.5rem;
+
+		.nav-content {
+			max-width: 1150px;
+		}
+
+		.nav-top-links {
+			display: flex;
+			gap: 15px;
+			font-weight: 500;
+		}
+
+		.icon-cart {
+			width: 24px;
+		}
+
+		.nav-top-user {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+	}
+
+	.nav-main {
+		padding: 1rem 1.5rem;
+		background-color: white;
+		color: $dark-color;
+
+		.nav-content {
+			max-width: 1150px;
+		}
+
+		.nav-left-group {
+			display: flex;
+			align-items: center;
+			gap: 40px;
+		}
+
+		.nav-mobile-menu {
+			cursor: pointer;
+			.icon-menu {
+				width: 24px;
+			}
+		}
+
+		.logo-container {
+			width: 140px;
+		}
+
+		.nav-icons-right {
+			display: flex;
+			align-items: center;
+			gap: 20px;
+
+			.icon-search {
+				width: 24px;
+				cursor: pointer;
+			}
+			.icon-cart {
+				width: 24px;
+				cursor: pointer;
+			}
+		}
+	}
+
+	@media screen and (min-width: 768px) {
+		.nav-main {
+			.logo-container {
+				width: 180px;
+			}
+
+			.nav-menu {
+				display: flex;
+				gap: 25px;
+				font-weight: 600;
+				color: $primary-color;
+
+				li {
+					display: flex;
+					align-items: center;
+					gap: 6px;
+					cursor: pointer;
+					white-space: nowrap;
+
+					&::after {
+						content: "";
+						width: 10px;
+						height: 10px;
+						background-color: currentColor;
+						mask: url("../assets/icons/caret-down.svg") no-repeat center;
+						-webkit-mask: url("../assets/icons/caret-down.svg") no-repeat center;
+						mask-size: contain;
+						-webkit-mask-size: contain;
+					}
+				}
+			}
+		}
+	}
+}
